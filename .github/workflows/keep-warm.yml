@@ -1,0 +1,16 @@
+name: Keep app warm
+
+# Render's free tier sleeps a service after 15 minutes without traffic, and waking it
+# takes 30-60 seconds. Pinging /api/health every 10 minutes keeps the first visit fast.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/health
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://internship-insights.onrender.com/api/health

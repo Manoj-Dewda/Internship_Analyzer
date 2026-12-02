@@ -7,6 +7,8 @@ Analyzer cleans 843 tech internship listings scraped from Internshala, runs an
 exploratory analysis with pandas, NumPy and Matplotlib, and serves the results
 through a Flask API to an interactive dashboard.
 
+**Live site:** https://internship-insights.onrender.com
+
 **Stack:** Python · pandas · NumPy · Matplotlib · Flask · HTML/CSS/JavaScript ·
 Chart.js · Bootstrap · pytest · GitHub Actions
 
@@ -121,6 +123,9 @@ All endpoints are `GET` and return JSON.
 `render.yaml` deploys the app as a single Render web service (gunicorn, health
 check on `/api/health`): New → Blueprint → select this repo. Because Flask
 serves the frontend too, no separate static host or CORS setup is needed.
+
+Render's free tier sleeps after 15 idle minutes, so
+`.github/workflows/keep-warm.yml` pings `/api/health` every 10 minutes.
 
 ## Data
 
